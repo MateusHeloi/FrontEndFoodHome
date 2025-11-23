@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodSalvador</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: #fff;
+            min-height: 100vh;
+            box-shadow: 0 0 50px rgba(0,0,0,0.3);
+            position: relative;
+        }
+        .header {
+            background: #fff;
+            padding: 20px 20px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .logo {
+            font-family: 'Georgia', serif;
+            font-size: 28px;
+            font-weight: bold;
+            color: #333;
+            font-style: italic;
+        }
+
+        .menu-btn {
+            background: #FF3B5C;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .menu-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(255, 59, 92, 0.4);
+        }
+
+        .menu-btn span {
+            width: 20px;
+            height: 2px;
+            background: #fff;
+            border-radius: 2px;
+        }
+
+        .profile-pic {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #FF3B5C;
+        }
+
+        .search-section {
+            padding: 20px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: #f8f8f8;
+            border-radius: 12px;
+            padding: 12px 15px;
+            gap: 10px;
+        }
+
+        .search-icon {
+            color: #888;
+            font-size: 18px;
+        }
+
+        .search-box input {
+            border: none;
+            background: none;
+            outline: none;
+            flex: 1;
+            font-size: 15px;
+            color: #333;
+        }
+
+        .search-box input::placeholder {
+            color: #999;
+        }
+
+        .categories {
+            display: flex;
+            gap: 10px;
+            padding: 0 20px 20px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .categories::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category-btn {
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: none;
+            background: #f8f8f8;
+            color: #666;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+
+        .category-btn.active {
+            background: #FF3B5C;
+            color: #fff;
+        }
+
+        .category-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .products {
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .product-card {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 12px;
+        }
+
+        .product-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .product-restaurant {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 8px;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 13px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .star {
+            color: #FFB800;
+            font-size: 14px;
+        }
+
+        .favorite-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            color: #ddd;
+            transition: all 0.3s ease;
+            padding: 5px;
+        }
+
+        .favorite-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .favorite-btn.active {
+            color: #FF3B5C;
+        }
+
+        .floating-btn {
+            position: fixed;
+            bottom: 90px;
+            right: 50%;
+            transform: translateX(250px);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #FF3B5C;
+            color: #fff;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255, 59, 92, 0.4);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .floating-btn:hover {
+            transform: translateX(250px) scale(1.1) rotate(90deg);
+            box-shadow: 0 10px 30px rgba(255, 59, 92, 0.6);
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            max-width: 500px;
+            width: 100%;
+            background: #fff;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 15px 0;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+            z-index: 99;
+        }
+
+        .nav-item {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 24px;
+            color: #ccc;
+            transition: all 0.3s ease;
+            padding: 10px 20px;
+        }
+
+        .nav-item:hover {
+            transform: scale(1.1);
+        }
+
+        .nav-item.active {
+            color: #FF3B5C;
+        }
+
+        @media (max-width: 500px) {
+            .floating-btn {
+                right: 20px;
+                transform: translateX(0);
+            }
+
+            .floating-btn:hover {
+                transform: scale(1.1) rotate(90deg);
+            }
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .product-card {
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        .product-card:nth-child(1) { animation-delay: 0.1s; }
+        .product-card:nth-child(2) { animation-delay: 0.2s; }
+        .product-card:nth-child(3) { animation-delay: 0.3s; }
+        .product-card:nth-child(4) { animation-delay: 0.4s; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">FoodSalvador</div>
+            <button class="menu-btn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+        <div class="search-section">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" placeholder="Pesquisar" id="searchInput">
+            </div>
+        </div>
+
+        <div class="categories">
+            <button class="category-btn active" data-category="all">All</button>
+            <button class="category-btn" data-category="combos">Combos</button>
+            <button class="category-btn" data-category="bebida">Bebida</button>
+            <button class="category-btn" data-category="clasicos">Clásicos</button>
+        </div>
+
+        <div class="products" id="productsGrid"></div>
+
+        <button class="floating-btn">+</button>
+
+        <nav class="bottom-nav">
+            <button class="nav-item active">🏠</button>
+            <button class="nav-item">👤</button>
+            <button class="nav-item">🕐</button>
+            <button class="nav-item">❤️</button>
+        </nav>
+    </div>
+
+    <script>
+        const products = [
+            {
+                id: 1,
+                name: 'Cheeseburger',
+                restaurant: "Wendy's Burger",
+                rating: 4.9,
+                image: 'https://blog.condor.com.br/wp-content/uploads/2020/05/hamburguers-CAPA-1-1.jpg',
+                category: 'all'
+            },
+            {
+                id: 2,
+                name: 'Hamburger',
+                restaurant: 'Veggie Burger',
+                rating: 4.8,
+                image: 'https://assets.unileversolutions.com/recipes-v2/230447.jpg',
+                category: 'all'
+            },
+            {
+                id: 3,
+                name: 'Hamburger',
+                restaurant: 'Chicken Burger',
+                rating: 4.6,
+                image: 'https://supermercadosrondon.com.br/guiadecarnes/images/postagens/quer_fazer_hamburger_artesanal_perfeito_2019-05-14.jpg',
+                category: 'all'
+            },
+            {
+                id: 4,
+                name: 'Hamburger',
+                restaurant: 'Fried Chicken Burger',
+                rating: 4.5,
+                image: 'https://minervafoods.com/wp-content/uploads/2022/12/como_fazer_hamburguer_caseiro-1.jpg',
+                category: 'all'
+            }
+        ];
+
+        let favorites = new Set();
+        let currentCategory = 'all';
+        function renderProducts(filterCategory = 'all', searchTerm = '') {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+
+            const filtered = products.filter(product => {
+                const matchesCategory = filterCategory === 'all' || product.category === filterCategory;
+                const matchesSearch = product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                                     product.restaurant.toLowerCase().includes(searchTerm.toLowerCase());
+                return matchesCategory && matchesSearch;
+            });
+
+            filtered.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <img src="${product.image}" alt="${product.name}" class="product-image">
+                    <div class="product-info">
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-restaurant">${product.restaurant}</div>
+                        <div class="product-footer">
+                            <div class="rating">
+                                <span class="star">★</span>
+                                <span>${product.rating}</span>
+                            </div>
+                            <button class="favorite-btn ${favorites.has(product.id) ? 'active' : ''}" 
+                                    data-id="${product.id}">
+                                ❤
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                currentCategory = this.dataset.category;
+                renderProducts(currentCategory, document.getElementById('searchInput').value);
+            });
+        });
+
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            renderProducts(currentCategory, e.target.value);
+        });
+
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('favorite-btn')) {
+                const id = parseInt(e.target.dataset.id);
+                if (favorites.has(id)) {
+                    favorites.delete(id);
+                    e.target.classList.remove('active');
+                } else {
+                    favorites.add(id);
+                    e.target.classList.add('active');
+                }
+            }
+        });
+
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        document.querySelector('.floating-btn').addEventListener('click', function() {
+            alert('Adicionar novo item!');
+        });
+
+        document.querySelector('.menu-btn').addEventListener('click', function() {
+            alert('Menu aberto!');
+        });
+
+        renderProducts();
+    </script>
+</body>
+</html>
